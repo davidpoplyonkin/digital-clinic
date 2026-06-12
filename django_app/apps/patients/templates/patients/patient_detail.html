@@ -55,6 +55,20 @@
             <dt>Last Colonoscopy</dt>
             <dd>{{ obj.last_colonoscopy|default:"-" }}</dd>
         </div>
+        <div class="no-break-item">
+            <dt>Protocols</dt>
+            <dd>
+                {% if protocols %}
+                    <ul>
+                        {% for p in protocols %}
+                            <li>{{ p.protocol }} ({{ p.code }})</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                {{"-"}}
+                {% endif %}
+            </dd>
+        </div>
     </dl>
 
 {% endblock%}

@@ -71,3 +71,11 @@ class Patient(models.Model):
             return self.weight / (self.height * self.height)
         else:
             return None
+
+class PatientProtocol(models.Model):
+    patient = models.ForeignKey(Patient, on_delete=models.CASCADE)
+    protocol = models.CharField(max_length=32)
+    code = models.CharField(max_length=32)
+
+    class Meta:
+        unique_together = ("patient", "protocol")
