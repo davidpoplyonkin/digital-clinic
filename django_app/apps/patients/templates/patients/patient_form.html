@@ -10,6 +10,38 @@
 
             {{ form|crispy }}
 
+            <h2>Protocols</h2>
+            {{ formset.management_form }}
+            
+            <table class="table table-colors mb-2">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Protocol</th>
+                        <th>Code</th>
+                    </tr>
+                </thead>
+                <tbody id="protocol-table">
+                    {% for f in formset %}
+                        {% with i=f.instance %}
+                            {% include 'patients/partials/protocol_form.html' with prefix=f.prefix protocol_pk=i.pk protocol=f.protocol.value code=f.code.value del=f.DELETE.value %}
+                        {% endwith %}
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="d-grid ps-2 pe-2">
+                <button
+                    class="btn btn-outline-secondary"
+                    hx-post="{% url 'patients:protocol-append' %}"
+                    hx-target="#protocol-table"
+                    hx-swap="beforeend"
+                >
+                    <i class="bi bi-plus-lg"></i> Add
+                </button>
+            </div>
+            
+
             {% include 'digital_clinic/partials/form_actions.html' with pk=form.instance.pk url_list='patients:patient-list' url_detail='patients:patient-detail' %}
         </form>
     </div>

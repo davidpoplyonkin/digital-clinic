@@ -1,5 +1,6 @@
 from django import forms
-from .models import Patient
+from .models import Patient, PatientProtocol
+from ..core.forms.fields import AutocompleteField
 
 
 class PatientForm(forms.ModelForm):
@@ -11,3 +12,16 @@ class PatientForm(forms.ModelForm):
             "last_disp": forms.DateInput(attrs={"type": "date"}),
             "last_colonoscopy": forms.DateInput(attrs={"type": "date"}),
         }
+
+class PatientProtocolForm(forms.ModelForm):
+    class Meta:
+        model = PatientProtocol
+        fields = "__all__"
+
+PatientProtocolFormSet = forms.inlineformset_factory(
+    Patient,
+    PatientProtocol,
+    form=PatientProtocolForm,
+    extra=0,
+    can_delete=True,
+)

@@ -1,0 +1,9 @@
+{% if protocol_pk %}
+    {% include 'patients/partials/protocol_form.html' with protocol_pk=protocol_pk prefix=prefix del="on" %}
+{% else %}
+    <input type="hidden"
+        name="patientprotocol_set-TOTAL_FORMS"
+        value="{{ total_forms }}"
+        id="id_patientprotocol_set-TOTAL_FORMS"
+        hx-swap-oob="true">
+{% endif %}

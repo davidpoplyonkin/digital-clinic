@@ -1,0 +1,44 @@
+<tr {% if del %} style="display: none" {% endif %}>
+
+    {% if protocol_pk %}
+        <input
+            type="hidden"
+            name="{{ prefix }}-id"
+            value="{{ protocol_pk }}"
+            id="id_{{ prefix }}-id"
+        >
+    {% endif %}
+
+    {% if del %}
+        <input
+            type="hidden"
+            name="{{ prefix }}-DELETE"
+            value="on"
+            id="id_{{ prefix }}-DELETE"
+        >
+    {% else %}
+        <td>
+            <button class="btn btn-outline-secondary"
+                hx-post="{% url 'patients:protocol-delete' prefix %}"
+                hx-target="closest tr"
+                hx-swap="outerHTML">
+
+                <i class="bi bi-x-lg" style="cursor: pointer;"></i>
+            </button>
+        </td>
+        <td>
+            <input
+                class="form-control"
+                name="{{ prefix }}-protocol"
+                value="{{ protocol }}"
+                id="id_{{ prefix }}-protocol">
+        </td>
+        <td>
+            <input
+                class="form-control"
+                name="{{ prefix }}-code"
+                value="{{ code }}"
+                id="id_{{ prefix }}-code">
+        </td>
+    {% endif %}
+</tr>
