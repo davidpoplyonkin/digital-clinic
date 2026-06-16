@@ -77,5 +77,8 @@ class PatientProtocol(models.Model):
     protocol = models.CharField(max_length=32)
     code = models.CharField(max_length=32)
 
+    def __str__(self):
+        return self.protocol
+
     class Meta:
         unique_together = ("patient", "protocol")

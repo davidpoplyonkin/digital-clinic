@@ -1,7 +1,9 @@
 <div id="div_id_{{ field }}" class="mb-3">
-    <label class="form-label requiredField" for="id_{{ field }}">
-        {{ label }}<span class="asteriskField">*</span>
-    </label>
+    {% if label %}
+        <label class="form-label{% if not optional %} requiredField{% endif %}" for="id_{{ field }}">
+            {{ label }}{% if not optional %}<span class="asteriskField">*</span>{% endif %}
+        </label>
+    {% endif %}
     <input
         id="id_{{ field }}"
         name="{{ field }}"

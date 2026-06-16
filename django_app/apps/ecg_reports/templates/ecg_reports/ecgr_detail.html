@@ -1,0 +1,117 @@
+{% extends "digital_clinic/detail_view.html" %}
+
+{% block details %}
+    <h3 class="mt-2 mb-0">Patient Info</h3>
+    <dl class="newspaper-layout">
+        <div class="no-break-item">
+            <dt>Patient</dt>
+            <dd>{{ obj.patient }}</dd>
+        </div>
+        <div class="no-break-item">
+            <dt>Protocol</dt>
+            <dd>{{ obj.protocol|default:"-" }}</dd>
+        </div>
+        <div class="no-break-item">
+            <dt>Visit</dt>
+            <dd>{{ obj.visit|default:"-" }}</dd>
+        </div>
+        <div class="no-break-item">
+            <dt>ECG date</dt>
+            <dd>{{ obj.ecg_date }}</dd>
+        </div>
+        <div class="no-break-item">
+            <dt>ECG time</dt>
+            <dd>{{ obj.ecg_time }}</dd>
+        </div>
+    </dl>
+
+    <h3>ECG Reading</h3>
+    <dl class="newspaper-layout">
+        <div class="no-break-item">
+            <dt>ECG by</dt>
+            <dd>{{ obj.ecg_by }}</dd>
+        </div>
+        <div class="no-break-item">
+            <dt>ECG quality</dt>
+            <dd>{{ obj.get_ecg_quality_display }}</dd>
+        </div>
+        <div class="no-break-item">
+            <dt>Lead analyzed</dt>
+            <dd>{{ obj.lead_analyzed }}</dd>
+        </div>
+
+        <dl class="newspaper-layout no-break-item">
+            <div class="no-break-item">
+                <dt>Heart rate</dt>
+                <dd>{{ obj.heart_rate }}</dd>
+            </div>
+            <div class="no-break-item">
+                <dt>RR interval</dt>
+                <dd>{{ obj.rr_interval }}</dd>
+            </div>
+            <div class="no-break-item">
+                <dt>PR interval</dt>
+                <dd>{{ obj.pr_interval }}</dd>
+            </div>
+            <div class="no-break-item">
+                <dt>QRS interval</dt>
+                <dd>{{ obj.qrs_interval }}</dd>
+            </div>
+            <div class="no-break-item">
+                <dt>aF QRS</dt>
+                <dd>{{ obj.af_qrs }}</dd>
+            </div>
+            <div class="no-break-item">
+                <dt>QT interval</dt>
+                <dd>{{ obj.qt_interval }}</dd>
+            </div>
+            <div class="no-break-item">
+                <dt>QTc Fredericia's interval</dt>
+                <dd>{{ obj.qtc_f_interval }}</dd>
+            </div>
+            <div class="no-break-item">
+                <dt>QTc interval</dt>
+                <dd>{{ obj.qtc_interval }}</dd>
+            </div>
+        </dl>
+
+        <div class="no-break-item">
+            <dt>ECG assessment</dt>
+            <dd>{{ obj.get_ecg_assessment_display }}</dd>
+        </div>
+    </dl>
+
+    <h3>Interpretation</h3>
+    <dl class="newspaper-layout">
+        <div class="no-break-item">
+            <dt>Rhythm</dt>
+            <dd>{{ obj.rhythm }}</dd>
+        </div>
+        <div class="no-break-item">
+            <dt>Axis</dt>
+            <dd>{{ obj.axis }}</dd>
+        </div>
+        <div class="no-break-item">
+            <dt>Conclusion</dt>
+            <dd>{{ obj.conduction }}</dd>
+        </div>
+        <div class="no-break-item">
+            <dt>Morphology</dt>
+            <dd>{{ obj.morphology }}</dd>
+        </div>
+        <div class="no-break-item">
+            <dt>Conclusion</dt>
+            <dd>{{ obj.conclusion }}</dd>
+        </div>
+
+        <div class="no-break-item">
+            <dt>Date</dt>
+            <dd>{{ obj.date }}</dd>
+        </div>
+        <div class="no-break-item">
+            <dt>Assessment by</dt>
+            <dd>{{ obj.assessment_by }}</dd>
+        </div>
+    </dl>
+    
+{% endblock %}

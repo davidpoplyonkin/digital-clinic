@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "apps.mc_reports.apps.McReportsConfig",
     "apps.x_rays.apps.XRaysConfig",
     "apps.colonoscopy.apps.ColonoscopyConfig",
+    "apps.ecg_reports.apps.EcgReportsConfig",
     "crispy_forms",
     "crispy_bootstrap5",
     "django.contrib.admin",

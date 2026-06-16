@@ -27,11 +27,9 @@
             </button>
         </td>
         <td>
-            <input
-                class="form-control"
-                name="{{ prefix }}-protocol"
-                value="{{ protocol }}"
-                id="id_{{ prefix }}-protocol">
+            {% with field=prefix|add:"-protocol" %}
+                {% include 'core/partials/autocomplete.html' with field=field ac_text=protocol|default_if_none:'' ac_counter=0 ac_search_field='protocol' app='patients' model='PatientProtocol' %}
+            {% endwith %}
         </td>
         <td>
             <input
