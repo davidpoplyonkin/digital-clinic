@@ -30,4 +30,5 @@ urlpatterns = [
     path("mc-reports/", include("apps.mc_reports.urls")),
     path("x-rays/", include("apps.x_rays.urls")),
     path("colonoscopy/", include("apps.colonoscopy.urls")),
+    path("ecg-reports/", include("apps.ecg_reports.urls"))
 ]

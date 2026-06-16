@@ -1,0 +1,10 @@
+<select
+    id="id_protocol"
+    class="select form-select"
+    name="protocol"
+    hx-swap-oob="true">
+    <option value{% if not selected %} selected{% endif %}>---------</option>
+    {% for o in options %}
+        <option value="{{o.pk}}"{% if selected == o.pk|stringformat:"s" %} selected{%endif%}>{{ o }}</option>
+    {% endfor %}
+</select>

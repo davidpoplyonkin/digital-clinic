@@ -1,0 +1,54 @@
+{% extends "digital_clinic/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+    <div class="content-section">
+        <form method="POST" action="{% if form.instance.pk %} {% url 'ecg_reports:ecgr-update' form.instance.pk %} {% else %} {% url 'ecg_reports:ecgr-create' %} {% endif %}">
+            {% csrf_token %}
+
+            <h1>ECG Report</h1>
+
+            <h3>Patient Info</h3>
+
+            {% url 'ecg_reports:patient-protocols-search' as protocol_on_load_post %}
+            {% include 'core/partials/autocomplete.html' with field='patient' ac_text=form.patient.value|default_if_none:'' ac_counter=0 ac_search_field='full_name' label='Patient' app='patients' model='Patient' errors=form.patient.errors on_load_post=protocol_on_load_post %}
+
+            {{ form.protocol|as_crispy_field }}
+            {% include 'core/partials/autocomplete.html' with field='visit' ac_text=form.visit.value|default_if_none:'' ac_counter=0 ac_search_field='visit' label='Visit' app='ecg_reports' model='ECGReport' errors=form.visit.errors optional="true" %}
+            {{ form.ecg_date|as_crispy_field }}
+            {{ form.ecg_time|as_crispy_field }}
+
+            <h3>ECG Reading</h3>
+
+            {% include 'core/partials/autocomplete.html' with field='ecg_by' ac_text=form.ecg_by.value|default_if_none:'' ac_counter=0 ac_search_field='ecg_by' label='ECG by' app='ecg_reports' model='ECGReport' errors=form.ecg_by.errors %}
+            {{ form.ecg_quality|as_crispy_field }}
+            {{ form.lead_analyzed|as_crispy_field }}
+
+            <div class="newspaper-layout">
+                {{ form.heart_rate|as_crispy_field }}
+                {{ form.rr_interval|as_crispy_field }}
+                {{ form.pr_interval|as_crispy_field }}
+                {{ form.qrs_interval|as_crispy_field }}
+                {{ form.af_qrs|as_crispy_field }}
+                {{ form.qt_interval|as_crispy_field }}
+                {{ form.qtc_f_interval|as_crispy_field }}
+                {{ form.qtc_interval|as_crispy_field }}
+            </div>
+
+            {{ form.ecg_assessment|as_crispy_field }}
+
+            <h3>Interpretation</h3>
+
+            {{ form.rhythm|as_crispy_field }}
+            {{ form.axis|as_crispy_field }}
+            {{ form.conduction|as_crispy_field }}
+            {{ form.morphology|as_crispy_field }}
+            {{ form.conclusion|as_crispy_field }}
+
+            {{ form.date|as_crispy_field }}
+            {% include 'core/partials/autocomplete.html' with field='assessment_by' ac_text=form.assessment_by.value|default_if_none:'' ac_counter=0 ac_search_field='assessment_by' label='Assessment by' app='ecg_reports' model='ECGReport' errors=form.assessment_by.errors %}
+
+            {% include 'digital_clinic/partials/form_actions.html' with pk=form.instance.pk url_list='ecg_reports:ecgr-list' url_detail='ecg_reports:ecgr-detail' %}
+        </form>
+    </div>
+{% endblock content %}

@@ -41,6 +41,13 @@ nav_pills = {
             }
         },
     },
+    "ECG Reports": {
+        "url_main": "ecg_reports:ecgr-list",
+        "bootstrap_icon": "bi-heart-pulse",
+        "apps": {
+            "ecg_reports": {"name": "ECG Reports", "link": "ecg_reports:ecgr-list"},
+        },
+    },
 }
 
 
