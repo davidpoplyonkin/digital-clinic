@@ -2,6 +2,8 @@ from django.db import models
 from multiselectfield import MultiSelectField
 from pathlib import Path
 import uuid
+import mimetypes
+import base64
 
 from ..patients.models import Patient
 
@@ -121,3 +123,20 @@ class PhotoProtocolImage(models.Model):
     colonoscopy = models.ForeignKey(ColonoscopyReport, on_delete=models.CASCADE)
     image = models.ImageField(upload_to=get_upload_path)
     caption = models.CharField(max_length=200)
+
+    def get_base64(self):
+        """Returns the base64 string and mime type for the image."""            
+        try:
+            # Open and read the file safely from storage
+            with self.image.open('rb') as f:
+                encoded_bytes = base64.b64encode(f.read())
+                base64_string = encoded_bytes.decode('utf-8')
+                
+            # Automatically detect the correct mime type (e.g., image/png, image/jpeg)
+            mime_type, _ = mimetypes.guess_type(self.image.path)
+            if not mime_type:
+                mime_type = "image/png" # Fallback
+                
+            return f"data:{mime_type};base64,{base64_string}"
+        except Exception:
+            return ""

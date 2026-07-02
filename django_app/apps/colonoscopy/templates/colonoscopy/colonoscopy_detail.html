@@ -130,7 +130,7 @@
                                 {% for i in obj.photoprotocolimage_set.all %}
                                     <div class="carousel-item {% if forloop.counter0 == 0 %} active{% endif %}">
                                         <div class="vignette d-block w-100">
-                                            <img src="{{ i.image.url }}" class="d-block w-100" alt="Slide {{ forloop.counter }}">
+                                            <img src="{{ i.get_base64 }}" class="d-block w-100" alt="Slide {{ forloop.counter }}">
                                         </div>
                                         <div class="carousel-caption d-none d-md-block">
                                             <p>{{ i.caption }}</p>
